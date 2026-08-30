@@ -1,0 +1,64 @@
+// CashBack Lead Management — Prisma schema (MongoDB)
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// A project inquiry submitted by a potential client.
+// Stored in the "marketing" collection.
+model Lead {
+  id                 String         @id @default(auto()) @map("_id") @db.ObjectId
+  fullName           String
+  email              String
+  phone              String
+  brandName          String
+  services           String[] // native array of selected service strings
+  projectDescription String
+  budget             String
+  timeline           String
+  mainGoal           String
+  source             String // How they heard about CashBack
+  additionalNotes    String?
+  status             String         @default("New") // New | Contacted | In Discussion | Proposal Sent | Won | Lost
+  internalNotes      String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  notifications      Notification[]
+
+  @@map("marketing")
+}
+
+// An admin-facing notification raised when a new lead arrives.
+model Notification {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  leadId    String?  @db.ObjectId
+  lead      Lead?    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  brand     String?
+  service   String?
+  budget    String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("notifications")
+}
+
+// Authorized CashBack administrators who can access the CRM.
+model AdminUser {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  email        String   @unique
+  passwordHash String
+  name         String   @default("CashBack Admin")
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
