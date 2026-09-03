@@ -68,15 +68,13 @@ export function LiveSummary({
 
       {/* Bottom: trust badge */}
       <div className="relative z-10 flex items-center justify-between">
-        <span className="inline-flex items-center rounded-lg bg-[#0b0b0f] px-3 py-2">
-          <Image
-            src="/logo.png"
-            alt="CashBack"
-            width={110}
-            height={36}
-            className="h-5 w-auto object-contain"
-          />
-        </span>
+        <Image
+          src="/logo.png"
+          alt="CashBack"
+          width={110}
+          height={36}
+          className="h-7 w-auto object-contain opacity-80"
+        />
         <div className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[11px] text-gray-300">
           <ShieldCheck className="h-3.5 w-3.5 text-gold-400" />
           <span className="font-medium">Private &amp; Secure</span>

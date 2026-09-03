@@ -5,11 +5,11 @@ import { MultiStepInquiryForm } from "@/components/form/MultiStepInquiryForm";
 
 export default function Home() {
   return (
-    <main className="form-light relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#F6F5F1] text-[#14141a] selection:bg-gold-500/30">
+    <main className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050508] text-white selection:bg-gold-500/30 selection:text-gold-200">
       {/* ── Cinematic floating background ── */}
       <div className="pointer-events-none absolute inset-0 z-0">
         {/* 3D gold torus — top right */}
-        <div className="absolute -right-24 -top-24 h-[460px] w-[460px] opacity-30 animate-float-slow">
+        <div className="absolute -right-24 -top-24 h-[460px] w-[460px] opacity-80 animate-float-slow">
           <svg viewBox="0 0 400 400" className="h-full w-full drop-shadow-[0_0_50px_rgba(212,175,55,0.45)]">
             <defs>
               <linearGradient id="torusA" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -30,7 +30,7 @@ export default function Home() {
         </div>
 
         {/* 3D gold torus — bottom left */}
-        <div className="absolute -bottom-24 -left-24 h-[420px] w-[420px] opacity-25 animate-float-reverse">
+        <div className="absolute -bottom-24 -left-24 h-[420px] w-[420px] opacity-70 animate-float-reverse">
           <svg viewBox="0 0 400 400" className="h-full w-full drop-shadow-[0_0_60px_rgba(212,175,55,0.35)]">
             <defs>
               <linearGradient id="torusB" x1="100%" y1="0%" x2="0%" y2="100%">
@@ -50,8 +50,8 @@ export default function Home() {
         </div>
 
         {/* Ambient glow orbs */}
-        <div className="absolute left-1/3 top-1/4 h-[520px] w-[440px] rounded-full bg-gradient-to-tr from-gold-400/15 via-gold-500/8 to-transparent blur-[130px] animate-pulse-glow" />
-        <div className="absolute bottom-1/4 right-1/4 h-[420px] w-[380px] rounded-full bg-gradient-to-br from-amber-400/10 to-transparent blur-[140px]" />
+        <div className="absolute left-1/3 top-1/4 h-[520px] w-[440px] rounded-full bg-gradient-to-tr from-gold-500/20 via-gold-600/10 to-transparent blur-[130px] animate-pulse-glow" />
+        <div className="absolute bottom-1/4 right-1/4 h-[420px] w-[380px] rounded-full bg-gradient-to-br from-amber-500/15 to-transparent blur-[140px]" />
       </div>
 
       {/* ── Header ── */}
@@ -60,16 +60,14 @@ export default function Home() {
           href="/"
           className="group inline-flex items-center transition-transform duration-200 hover:scale-105"
         >
-          <span className="inline-flex items-center rounded-xl bg-[#0b0b0f] px-3.5 py-2.5 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.4)]">
-            <Image
-              src="/logo.png"
-              alt="CashBack Advertising Agency"
-              width={160}
-              height={55}
-              className="h-7 w-auto object-contain sm:h-8"
-              priority
-            />
-          </span>
+          <Image
+            src="/logo.png"
+            alt="CashBack Advertising Agency"
+            width={160}
+            height={55}
+            className="h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(212,175,55,0.25)] sm:h-12"
+            priority
+          />
         </Link>
 
         <Link
@@ -99,15 +97,13 @@ export default function Home() {
 
       {/* ── Footer ── */}
       <footer className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-5 text-xs text-gray-500 sm:flex-row sm:px-8">
-        <span className="inline-flex items-center rounded-lg bg-[#0b0b0f] px-3 py-2">
-          <Image
-            src="/logo.png"
-            alt="CashBack"
-            width={100}
-            height={32}
-            className="h-5 w-auto object-contain"
-          />
-        </span>
+        <Image
+          src="/logo.png"
+          alt="CashBack"
+          width={100}
+          height={32}
+          className="h-6 w-auto object-contain opacity-70"
+        />
         <div className="flex items-center gap-4 font-mono text-[11px]">
           <span>CAIRO &bull; DUBAI</span>
           <span className="text-gray-700">|</span>
